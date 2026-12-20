@@ -81,7 +81,7 @@ if [ "${DB_CONNECTION:-}" = "mysql" ] && { [ -n "${DB_HOST:-}" ] || [ -n "${DB_U
             $user = getenv("DB_USERNAME") ?: "root";
             $pass = getenv("DB_PASSWORD") ?: "";
         }
-        new PDO("mysql:host={$host};port={$port};dbname={$db}", $user, $pass, [PDO::ATTR_TIMEOUT => 3]);
+        new PDO("mysql:host={$host};port={$port};dbname={$db}", $user, $pass, array_filter([PDO::ATTR_TIMEOUT => 3, PDO::MYSQL_ATTR_SSL_CA => getenv("MYSQL_ATTR_SSL_CA")]));
     ' 2>/dev/null; do
         tries=$((tries + 1))
         if [ "$tries" -ge 30 ]; then
